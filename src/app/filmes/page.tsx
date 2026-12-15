@@ -1,5 +1,20 @@
-export default function Filmes() {
+import useMovieAPI from "@/hooks/useMovieAPI";
+import Wrap from "@/components/template/Wrap";
+import Carrossel from "@/components/template/Carrossel";
+import CardFilmeEmDestaque from "@/components/filmes/CardFilmeEmDestaque";
+import ListaDeFilmes from "@/components/filmes/ListaDeFilmes";
+export default async function Filmes() {
+    const { getUltimosFilmes } = useMovieAPI();
+    const filmes: Filme[] = await getUltimosFilmes();
+
     return (
-        <div className={'text-6xl font-bold'}>Página Filmes</div>
+        <Wrap>
+            <Carrossel slideAutomatico>
+                {filmes.map((filme) => {
+                    return <CardFilmeEmDestaque filme={filme} key={filme.id} />;
+                })}
+            </Carrossel>
+            <ListaDeFilmes filmes={filmes} titulo="Últimos Filmes" />
+        </Wrap>
     );
 }
