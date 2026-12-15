@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/filmes',
+        permanent: true,
+      },
+    ]
+  },
 };
 
 export default nextConfig;
