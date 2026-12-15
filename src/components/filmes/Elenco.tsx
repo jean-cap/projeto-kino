@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import React, { useState } from "react";
 import {
 	motion,
@@ -45,7 +44,7 @@ export default function Elenco({ elenco }: ElencoProps) {
 			<Titulo texto="Elenco" className="mb-4" alinhar="center" />
 			<Flex className="flex-wrap mt-14">
 				{elenco.map((ator, i) => (
-					<Link href={`/ator/${ator.id}`}>
+					<Link key={i} href={`/ator/${ator.id}`}>
 						<div
 							className="-mr-4  relative group"
 							key={ator.id}

@@ -8,7 +8,20 @@ interface Filme {
     dataDeLancamento: Date;
 }
 
+interface FilmeDetalhado extends Filme {
+    tituloOriginal: string;
+    generos: Genero[];
+    atores: Ator[];
+}
+
+type Ator = {
+    id: string;
+    nome: string;
+    imagemPerfil: string;
+    personagem: string;
+};
+
 type Genero = {
     id: string;
     nome: string;
-}
+};
