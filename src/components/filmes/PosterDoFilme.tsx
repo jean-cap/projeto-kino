@@ -1,6 +1,5 @@
 "use client";
-
-import {FilmSlate} from "@phosphor-icons/react";
+import { FilmSlate } from "@phosphor-icons/react";
 import ImagemComFallback from "../template/ImagemComFallback";
 import Wrap from "../template/Wrap";
 
@@ -9,7 +8,7 @@ interface PosterDoFilmeProps {
     titulo: string;
 }
 
-export default function PosterDoFilme({url, titulo}: PosterDoFilmeProps) {
+export default function PosterDoFilme({ url, titulo }: PosterDoFilmeProps) {
     return (
         <Wrap
             className={`
